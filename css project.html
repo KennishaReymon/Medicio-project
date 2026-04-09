@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>clinic website</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <style>
+        /* CSS Styling for Health Centre Theme */
+        :root {
+            --primary: #3fbbc0;
+            --secondary: #444444;
+            --light: #f1f7f8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--secondary);
+        }
+
+        /* Top Bar */
+        #top-bar {
+            background: var(--primary);
+            color: white;
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        .assistance {
+            height: 200px;
+            background-color: #3fbbc0;
+            text-align: center;
+            padding-top: 50px;
+            color: white;
+        }
+    
+
+        /* Navigation/Hero Header */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: var(--white);
+            box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hero img { height: 40px; }
+
+        .hero-span-elements a {
+            text-decoration: none;
+            color: var(--secondary);
+            margin: 0 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .hero-span-elements a:hover { color: var(--primary); }
+
+        #appointment-btn, #assistance-btn {
+            background: var(--primary);
+            color: white;
+            border: 1px solid white;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+
+
+       #appointment-btn {
+    animation: simpleGlow 2s infinite ease-in-out;
+    border: none; /* Looks cleaner with glow */
+}
+
+@keyframes simpleGlow {
+    0%, 100% {
+        /* Subtle shadow */
+        box-shadow: 0 0 5px var(--primary);
+    }
+    50% {
+        /* Larger, glowing shadow */
+        box-shadow: 0 0 20px var(--primary);
+        transform: scale(1.05); /* Slight grow to enhance the glow */
+    }
+}
+
+
+        #appointment-btn:hover { background: #329ea1; }
+
+        /* Main Section */
+        .Main-div {
+            background: url('https://netlify.app') center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+        }
+        .Main-div{
+            position:relative;
+            height:600px;
+            width:100%;
+            background-image: url(	https://medico-mafia.netlify.app/assets/imges/hero-img.jpg);
+            background-size:cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #Main-div-element {
+            max-width: 600%;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-top: 4px solid var(--primary);
+            text-align: center;
+        }
+
+       /* Container styling with a pastel medical background */
+#message-box {
+    text-align: center;
+    padding: 60px 10%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    
+    /* Soft Pastel Blue - fits professional medical themes */
+    background-color: #EAF7FF; 
+    border-radius: 8px;
+    border: 1px solid #D1EEFF; /* Slightly darker border for definition */
+}
+
+/* Base styles for fields with high-contrast borders */
+#message-box input, 
+#message-box textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #ffffff; /* Keep inputs white for readability */
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #495057;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* Focus state: changes border to your theme's primary color */
+#message-box input:focus, 
+#message-box textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.1);
+}
+
+/* Force Textarea and Button to span all 3 columns */
+#message-box textarea, 
+#message-box button {
+    grid-column: span 3;
+}
+
+#message-box textarea {
+    height: 150px;
+    resize: none;
+}
+
+/* Professional primary button */
+#message-box button {
+    justify-self: center;
+    width: auto;
+    min-width: 200px;
+    margin-top: 10px;
+    background-color: var(--primary);
+    color: white;
+    padding: 13px 35px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#message-box button:hover {
+    filter: brightness(90%);
+}
+
+/* Mobile responsive view */
+@media (max-width: 768px) {
+    #message-box {
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+    }
+    #message-box textarea, 
+    #message-box button {
+        grid-column: span 1;
+    }
+}
+
+       /* Center the container and add breathing room */
+.Appointment {
+    text-align: center;
+    padding: 80px 15%;
+    background-color: var(--light); /* Subtle light background to separate it */
+}
+
+/* Style the text description */
+.Appointment p {
+    color: var(--secondary);
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* Neat 3-column grid for inputs */
+.gridbox4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0,1fr)) !important;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Unified style for all input fields */
+.gridbox4 input, 
+.gridbox4 select, 
+.Appointment-message textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #495057;
+    outline: none;
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+/* Change border color only on click (focus) */
+.gridbox4 input:focus, 
+.gridbox4 select:focus, 
+.Appointment-message textarea:focus {
+    border-color: var(--primary);
+}
+
+/* Style the message box */
+.Appointment-message textarea {
+    height: 120px;
+    margin-top: 5px;
+    resize: none;
+}
+
+/* Professional medical button */
+.Appointment-message button {
+    margin-top: 25px;
+    background-color: var(--primary);
+    color: white;
+    padding: 13px 35px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+        /* Grid Boxes */
+       /* Target the boxes inside both grids */
+/* 1. Base style for the boxes inside the grids */
+.grid-box1-1, .gridbox3-1{
+    background-color: var(--white);
+    color: var(--secondary);
+    transition: all 0.4s ease; /* Smooth transition for color and tilt */
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+
+/* 2. The Hover "Interchange" Task */
+/* This ensures 4 equal columns in one row */
+.grid-box1, .gridbox3{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Forces exactly 4 equal columns */
+    gap: 20px;
+    padding: 50px;
+}
+
+/* Base style for the boxes */
+/* 1. Updated Base Style */
+.grid-box1-1, .gridbox3-1{
+    background-color: var(--white);
+    color: var(--secondary);
+    padding: 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border-radius: 8px;
+    /* Initial subtle shadow */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+}
+
+/* 2. Enhanced Hover: Interchange, Deeper Shadow, and Box Tilt */
+.grid-box1-1:hover, .gridbox3-1:hover{
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    transform: translateY(-12px) rotate(3deg); /* Lifts and tilts the box */
+    /* Deeper, more spread out shadow */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); 
+}
+
+/* 3. Icon Specific Tilt */
+.grid-box1-1 i, .gridbox3-1 i{
+    transition: transform 0.4s ease; /* Smooth tilt for the icon */
+}
+
+.grid-box1-1:hover i, .gridbox3-1:hover i{
+    color: var(--white) !important;
+    /* Tilts the icon in the opposite direction (-15deg) for a stylish look */
+    transform: scale(1.2) rotate(-15deg); 
+}
+
+
+        .grid-box1-1, .gridbox3-1{
+            padding: 30px;
+            box-shadow: 0px 0 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: 0.3s;
+            background: var(--white);
+        }
+
+        .grid-box1-1:hover { transform: translateY(-10px); }
+
+        .grid-box1-1 i, .gridbox3-icon i{
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--primary) !important;
+        }
+
+        /* About Section */
+        .About { padding: 60px 50px; text-align: center;}
+        .About-content {gap:10%; text-align: left; margin-top: 40px;display: flex;justify-content: space-between; align-items: center;}
+        #About-img img { width:700px;height: 700px; border-radius: 8px; }
+        #list { list-style: none; padding: 0; }
+        #list li { margin-bottom: 10px; }
+
+        /* Stats Section */
+        /* .gridbox2 {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 40px 0;
+            border: solid;
+            background:#ffffff;
+            border-radius: 8px;
+            transition: all 0.3 ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            gap:30px;
+            display: flex;
+    flex-direction: column;
+    align-items: center;
+        } */
+
+        /* Footer / Designed By */
+        .designed-by-footer {
+            background: var(--light);
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #ddec0;
+        }
+
+        .designed-by-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        html, body {
+    scroll-behavior: smooth !important;
+}
+#Services {
+    text-align: center;      /* Centers the title and paragraph */
+    padding: 80px 10%;       /* Adds professional spacing around the content */
+}
+
+.gridbox3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0,1fr)) !important; /* Keeps your 3-column layout */
+    gap: 20px;
+    margin: 40px auto 0;     /* Centers the grid itself horizontally */
+    max-width: 1200px;       /* Prevents it from getting too wide on big screens */
+}
+/* Centers the main "Doctors" heading */
+.doc-1 {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Centers the container and the cards inside it */
+#Doctors {
+    display: flex;
+    justify-content: center; /* Horizontally centers the cards */
+    align-items: flex-start;
+    flex-wrap: wrap;         /* Allows cards to move to the next line if screen is small */
+    gap: 30px;               /* Space between the cards */
+    padding: 20px 10%;
+    text-align: center;      /* Centers the text inside each card */
+}
+
+/* Styling for the individual doctor cards */
+.doc-box {
+    flex: 1 1 250px;         /* Cards will grow, but stay around 250px wide */
+    max-width: 300px;        /* Prevents cards from getting too huge */
+    padding: 20px;
+    border-radius: 10px;
+    background: #fff;        /* White background for the card */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Soft shadow for a pro look */
+}
+
+/* Ensure images are centered inside the cards */
+.doc-box img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+#contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.contact-element, 
+#locations, 
+#contact-box-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+iframe {
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+#Contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#Contact p {
+    max-width: 600px;
+    margin: 0 auto;
+}
+/* 1. The Container: Forces 4 equal columns */
+.grid-box1, .gridbox3{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+    padding: 50px;
+}
+
+/* 2. Base Style: The Box */
+.grid-box1-1, .gridbox3-1{
+    background-color: var(--white);
+    color: var(--secondary);
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+    transition: all 0.4s ease; /* Smooth transition for everything */
+}
+    /* 1. Parent Container: 4 columns */
+.grid-box1, .gridbox3{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+    padding: 50px;
+}
+
+/* 2. Base Box Style */
+.grid-box1-1, .gridbox3-1{
+    background-color: var(--white);
+    color: var(--secondary);
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+    transition: all 0.4s ease; /* Smooth lift and color change */
+}
+
+
+
+/* 1. The Parent: Creates the 4 columns and space between them */
+.gridbox-2 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 60px 50px;
+    background-color: var(--light);
+}
+
+/* 2. The Child: The white box and centering logic */
+.gridbox2 {
+    background-color: var(--white);
+    color: var(--secondary);
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* 3. The Icon: Size and default blue color */
+.gridbox-2-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: var(--primary);
+    transition: all 0.4s ease;
+}
+
+/* --- THE HOVER EFFECT (Interchange + Tilt) --- */
+
+.gridbox2:hover {
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    transform: translateY(-12px) rotate(3deg); /* Box tilts right */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.gridbox2:hover .gridbox-2-icon {
+    color: var(--white) !important;
+    transform: scale(1.2) rotate(-15deg); /* Icon tilts left */
+}
+
+/* Typography tidy-up */
+.gridbox2 h1 { margin: 0; font-size: 2.5rem; }
+.gridbox2 p { margin: 5px 0 0; font-weight: 600; font-size: 1.1rem; }
+
+
+
+
+
+/* 1. The Wrapper: Arranges the 5 sections side-by-side */
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 50px;
+    gap: 20px;
+}
+
+/* 2. Section Widths: Ensures they don't look squashed */
+.footer-grid > div {
+    flex: 1;
+}
+
+/* 3. The List Styling: No dots, no numbers, clean spacing */
+.footer-content {
+    display: flex;
+    flex-direction: column; /* Stacks items vertically inside the column */
+    gap: 10px;              /* Space between list items */
+}
+
+/* 4. Link & Text Styling */
+.footer-content a, 
+.footer-content p, 
+.part-1 p {
+    text-decoration: none;
+    color: var(--secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* 5. Headers */
+footer h1, footer h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+/* 6. Social Icons spacing */
+.end.icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* 7. Bottom Copyright Styling */
+.part-6 {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+
+
+#top-nav {
+    /* 1. Fixed Position & Alignment */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+
+    /* 2. Remove Button Styling */
+    background: rgb(223, 221, 221);
+    border: none;
+    cursor: pointer;
+    
+    /* 3. Make it a Large Circle */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 4. Highlight Animation (Glow) */
+    box-shadow: 0 0 0 0 rgba(116, 192, 252, 0.7);
+    animation: pulseHighlight 1s infinite;
+}
+
+/* 5. Make the Icon Bigger */
+#top-nav i {
+    font-size: 30px !important;
+}
+
+/* 6. Continuous Pulse Animation */
+@keyframes pulseHighlight {
+    0% {
+        box-shadow: 0 0 0 0 rgba(129, 248, 252, 1);
+    }
+    70% {
+        box-shadow: 0 0 0 30px rgba(116, 192, 252, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(116, 192, 252, 0);
+    }
+}
+
+
+
+
+
+
+
+/* --- PLACE THESE AT THE VERY BOTTOM OF YOUR <STYLE> TAG --- */
+
+/* 1. Tablet & Mobile (Standard Screen adjustments) */
+@media (max-width: 992px) {
+    /* 1. Grid Boxes: 2 columns for tablets */
+    .grid-box1, .gridbox3, .gridbox4, .gridbox-2 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        padding: 20px;
+    }
+
+    /* 2. Navigation: Show icon and hide menu by default */
+    .hero .fa-list-ul { 
+        display: block !important; 
+        font-size: 24px; 
+        cursor: pointer;
+        padding: 10px;
+    }
+
+    .hero-span-elements {
+        display: none; /* Hidden until icon is clicked */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; 
+        left: 0;
+        background: white;
+        width: 250px;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        padding: 20px;
+        z-index: 1001;
+    }
+
+    /* 3. The "Active" state (When clicked) */
+    .hero-span-elements.active {
+        display: flex !important;
+    }
+
+    /* 4. Hide the desktop button */
+    #appointment-btn { 
+        display: none; 
+    } 
+}
+
+
+/* 2. Mobile Only (Phone Screen adjustments) */
+@media (max-width: 600px) {
+    /* FIX 1: Top Bar - Show ONLY phone info */
+    #top-bar {
+        justify-content: center !important;
+        display: flex !important;
+    }
+    
+    /* Hide the clock and any other text/elements in top-bar */
+    #top-bar .top-bar-element1, 
+    #top-bar .clock-element,
+    #top-bar span:not(:has(.fa-phone)),
+    #top-bar i.fa-clock { 
+        display: none !important; 
+    }
+    
+    /* Ensure the phone span itself is forced visible */
+    #top-bar span:has(.fa-phone) {
+        display: inline-block !important;
+    }
+
+    /* FIX 2: Grid Boxes - Force exactly 1 column */
+    .grid-box1, .gridbox3, .gridbox4, #message-box {
+        grid-template-columns: 1fr !important;
+        display: grid !important; /* Ensure it stays a grid */
+    }
+
+    /* FIX 3: About Page - Prevent content from hiding and force stacking */
+    
+}
+
+
+
+
+/* --- ABOUT SECTION RESPONSIVE STYLING --- */
+
+/* Tablet View (2 columns but adjusted padding) */
+@media (max-width: 992px) {
+    .About {
+        padding: 40px 20px !important;
+    }
+    .About-content {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+    }
+}
+
+/* Phone View (Force Stacked) */
+@media (max-width: 600px) {
+    .About {
+        padding: 20px 15px !important;
+        text-align: center;
+    }
+
+    /* Force the side-by-side layout to stack vertically */
+    .About-content {
+        display: flex !important;
+        flex-direction: column !important; 
+        gap: 20px !important;
+    }
+
+    /* Make image container and text container full width */
+    #About-img, 
+    .About-element {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+    }
+
+    /* Ensure the actual image fills the screen width */
+    #About-img img {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 10px;
+    }
+
+    /* Clean up the list for small screens */
+    #list {
+        padding-left: 0 !important;
+        text-align: left;
+        list-style: none;
+    }
+    
+    #list li {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* --- GRID 2 RESPONSIVE STYLING --- */
+
+/* 1. Tablet Screen (2 columns) */
+@media (max-width: 992px) {
+    .gridbox-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px;
+        padding: 20px;
+    }
+}
+
+/* 2. Phone Screen (1 column) */
+@media (max-width: 600px) {
+    .gridbox-2 {
+        display: grid !important;
+        grid-template-columns: 1fr !important; /* Forces single column */
+        gap: 15px;
+        padding: 15px;
+    }
+
+    /* Optional: Ensures the child boxes take full width */
+    .gridbox2 {
+        width: 100% !important;
+        margin: 0 auto;
+    }
+}  
+
+
+
+
+
+
+
+
+@media (max-width: 992px) {
+    /* Ensure the parent header is positioned for the dropdown */
+    .hero {
+        position: relative;
+    }
+
+    /* Hide the menu by default on mobile */
+    .hero-span-elements {
+        display: none !important; /* Force hide */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; 
+        left: 0;
+        background: #ffffff;
+        width: 250px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        padding: 20px;
+        z-index: 9999;
+    }
+
+    /* This rule makes the menu appear when 'active' is added */
+    .hero-span-elements.active {
+        display: flex !important; 
+    }
+}
+
+
+
+
+
+    </style>
+    </head>
+    <body data-aos-easing="ease-in-out" data-aos-duration="1000" data-aos-delay="0">
+        <div id="top-bar">
+            <span id="top-bar-element1">
+                <i class="fa-regular fa-clock fa-rotate-90" style="color: rgb(255, 255, 255);"></i>
+                "Monday to Friday, 9:00 AM-10:00 PM"
+            </span>
+            <span id="top-bar-element2">
+                <i class="fa-solid fa-phone" style="color: rgb(255, 255, 255);"></i>
+                "Call Us Now +1 5589 55488 55"
+            </span>
+        </div>
+        <div class="hero">
+            <img src="	https://medico-mafia.netlify.app/assets/imges/medicio-logo.png">
+            <i class="fa-solid fa-list-ul menu-toggle" style="color: rgb(99, 230, 190);"></i>
+            <div class="hero-span-elements" id="nav-links">
+                <span>
+                    <a href="#">Home</a>
+                </span>
+                <span>
+                    <a href="#About">About</a>
+                </span>
+                <span>
+                    <a href="#Services">Services</a>
+                </span>
+                <span>
+                    <a href="#Doctors">Doctors</a>
+                </span>
+                <span>
+                    <a href="#Contact">Contact</a>
+                </span>
+        
+                <button id="appointment-btn">Make an Appointment</button>
+            </div>
+        </div>
+        <div class="Main-div">
+            <div id="Main-div-element">
+                <h1>Trusted Healthcare Centre</h1>
+                <p>"At MedioCare, we believe everyone deserves comassionate and personalized medical attention. With expert doctors, modern technology, and a patient-first approach, we're here to support your journey to better health. Whether it's a routine checkup or speacialized care, your well being is always our top priority."</p>
+            </div>
+        </div>
+        <div class="grid-box1">
+            <div class="grid-box1-1 aos-init" data-aos="fade-up"
+     data-aos-duration="3000"><i class="fa-solid fa-heart-circle-bolt" style="color: rgb(99, 230, 190);" id="grid-box1-hover"></i>
+    <h3>Cardiology</h3>
+    
+    <p>Comprehensive heart care with advanced diagnostics and experienced cardiologists for a healthier tomorrow</p>
+</div>
+    <div class="grid-box1-1 aos-init" data-aos="fade-up"
+     data-aos-duration="3000">
+    <i class="fa-solid fa-pills" style="color: rgb(99, 230, 190);" id="grid-box1-hover"></i>
+    <h3>Pharmacy</h3>
+    <p>Access to a wide range of trusted medicines and export guidance, all in one roof</p>
+</div>
+<div class="grid-box1-1 aos-init" data-aos="fade-up"
+     data-aos-duration="3000">
+    <i class="fa-solid fa-house-medical-circle-check" style="color: rgb(99, 230, 190);" id="grid-box1-hover"></i>
+    <h3>General Checkup</h3>
+    <p>Routine health checkups to help you stay informed and in control of your well-being</p>
+</div>
+<div class="grid-box1-1 aos-init" data-aos="fade-up"
+     data-aos-duration="3000">
+    <i class="fa-solid fa-vial-circle-check" style="color: rgb(99, 230, 190);"id="grid-box1-hover"></i>
+    <h3>Lab Testing</h3>
+    <p>Accurate diagnostic testing powered by modern lab facilities and export professionals</p>
+</div>
+        </div>
+        <div class="assistance">
+            <h1>Need Medical Assistance?</h1>
+            <p>We're here to guide you through every step of your healthcare journey. Reach out to us for expert advice, diagnosis, or treatment. Your well-being is our mission.</p>
+    
+        <button id="assistance-btn">Make an Appointment</button>
+</div>
+<div class="About" id="About">
+    <h1><u>About</u></h1>
+    <p>Dedicating to providing quality care with compassion, Mediciocare is your trusted partner in health and healing</p>
+    <div class="About-content">
+        <div id="About-img">
+            <img src="	https://medico-mafia.netlify.app/assets/imges/about.jpg" data-aos="zoom-in-down" alt class="aos-init">
+        </div>
+        <div class="About-element aos-init" data-aos="zoom-in-left">
+            <h1>Why choose MedicioCare?</h1>
+            <p>"At MedicioCare, we combine modern technology with a human touch. Our Team of experts ensures every patient recieves personalized care in a warmand welcoming environment. We beleive that healing begins with trust and compassion</p>
+       <br>
+       <ol id="list">
+        <li>
+            <span><i class="fa-regular fa-circle-check" style="color: rgb(99, 230, 190);"></i></span>
+            24/7 Emergency Services
+        </li>
+        <li>
+            <span><i class="fa-regular fa-circle-check" style="color: rgb(99, 230, 190);"></i></span>
+            Experienced and Compassionate Doctors
+        </li>
+        <li>
+            <span><i class="fa-regular fa-circle-check" style="color: rgb(99, 230, 190);"></i></span>
+            Advanced Diagnostic and Treatment Facilities
+        </li>
+        <li>
+            <span><i class="fa-regular fa-circle-check" style="color: rgb(99, 230, 190);"></i></span>
+            Seamless Appointment booking and online consultations
+        </li>
+        <li>
+            <span><i class="fa-regular fa-circle-check" style="color: rgb(99, 230, 190);"></i></span>
+            clean, safe, and patient-friendly environment.
+        </li>
+       </ol>
+       <p>We're committed to your health and happiness. From routine checkups to critical care, you can count on us at every stage of your medical journey. We work every day to ensure that every patient feels seen, heard and supported. Whether you're looking for preventive care, treatment plans, or expert
+        consultations, MedicioCare offers you a place where your well-being comes first-always
+       </p>
+    </div>
+    </div>
+</div>
+<div class="gridbox-2">
+<div class="gridbox2"  data-aos="fade-up"
+     data-aos-duration="3000">
+     
+     <i class="fa-solid fa-user-doctor gridbox-2-icon" style="color: rgb(99, 230, 190);"></i>
+     
+     <div><h1>25</h1>
+    <p>Doctors</p>
+</div>
+</div>
+<div class="gridbox2 aos-init"  data-aos="fade-up"
+     data-aos-duration="3000">
+     
+     <i class="fa-solid fa-hospital gridbox-2-icon" style="color: rgb(99, 230, 190);"></i>
+     
+     <div><h1>21</h1>
+    <p>Departments</p>
+</div>
+</div>
+<div class="gridbox2 aos-init"  data-aos="fade-up"
+     data-aos-duration="3000">
+     
+     <i class="fa-solid fa-microscope gridbox-2-icon" style="color: rgb(99, 230, 190);"></i>
+     
+     <div><h1>8</h1>
+    <p>Research Labs</p>
+</div>
+</div>
+<div class="gridbox2 aos-init"  data-aos="fade-up"
+     data-aos-duration="3000">
+     
+     <i class="fa-solid fa-medal gridbox-2-icon" style="color: rgb(99, 230, 190);"></i>
+     
+     <div><h1>120</h1>
+    <p>Awards</p>
+</div>
+</div>
+</div>
+<div class="Services" id="Services">
+    <h1><u>Services</u></h1>
+    <p>At MedicioCare, we offer a wide range of healthcare services designed to meet your every need.</p>
+    <div class="gridbox3">
+        <div class="gridbox3-1 aos-init aos-animate" data-aos="fade-right">
+            <div class="gridbox3-icon">
+<i class="fa-solid fa-heart-circle-bolt" style="color: rgb(99, 230, 190);" id="grid-box1-hover"></i>
+            </div>
+            <h3><u>Cardiology</u></h3>
+            <p>Comprehensive heart care services from preventive screenings to advanced cardiac treatments led by expert cardiologists</p>
+        </div>
+         <div class="gridbox3-1 aos-init aos-animate" data-aos="fade-right">
+            <div class="gridbox3-icon">
+<i class="fa-solid fa-pills" style="color: rgb(99, 230, 190);"></i>
+            </div>
+            <h3><u>Pharmacy</u></h3>
+            <p>Access to a wide range of trusted medicines and export guidance, all in one roof</p>
+        </div>
+         <div class="gridbox3-1 aos-init aos-animate" data-aos="fade-right">
+            <div class="gridbox3-icon">
+<i class="fa-solid fa-bed" style="color: rgb(99, 230, 190);"></i>
+            </div>
+            <h3><u>Outpatient Services</u></h3>
+            <p>We provide high-quality medical care and diagnostic testing without the need for an overnight hospital stay.</p>
+        </div>
+         <div class="gridbox3-1 aos-init aos-animate" data-aos="fade-left">
+            <div class="gridbox3-icon">
+ <i class="fa-solid fa-vial-circle-check" style="color: rgb(99, 230, 190);"></i>
+            </div>
+            <h3><u>Laboratory</u></h3>
+            <p>We provide precise diagnostic testing and laboratory analysis to give you fast, reliable results.</p>
+        </div>
+        <div class="gridbox3-1 aos-init aos-animate" data-aos="fade-left">
+            <div class="gridbox3-icon">
+<i class="fa-solid fa-stethoscope" style="color: rgb(99, 230, 190);"></i>
+            </div>
+            <h3><u>Physiotherapy</u></h3>
+            <p>We provide personalized physiotherapy and rehabilitation programs to help you regain strength and mobility.</p>
+        </div>
+         <div class="gridbox3-1 aos-init aos-animate" data-aos="fade-left">
+            <div class="gridbox3-icon">
+<i class="fa-solid fa-file-medical" style="color: rgb(99, 230, 190);"></i>
+            </div>
+            <h3><u>Health Records</u></h3>
+            <p></p>We provide secure and easy access to your electronic health records to keep your medical history organized and up-to-date.
+        </div>
+    </div>
+</div>
+<div class="Appointment">
+    <h1 id="Appointment"><u>Make an Appointment</u></h1>
+    <p>Your health is ur priority, Schedule your consultation with our expert medical teamat your convenience. Quick, easy and just a few clicks away </p>
+    <div class="gridbox4 aos-init aos-animate" data-aos="fade-left">
+        <input type="text" data-aos="fade-up" placeholder="Name" class="aos-init aos-animate">
+         <input type="text" data-aos="fade-up" placeholder="e-mail" class="aos-init aos-animate">
+          <input type="text" data-aos="fade-up" placeholder="Contact" class="aos-init aos-animate">
+           <input type="date" data-aos="fade-up" class="aos-init aos-animate">
+           <select name data-aos="fade-down" id class="aos-init aos-animate">
+            <option hidden value>Select Department</option>
+            <option value>Department-1</option>
+             <option value>Department-2</option>
+              <option value>Department-3</option>
+           </select>
+           <select name data-aos="fade-down" id class="aos-init aos-animate">
+            <option hidden value>Select Doctor</option>
+            <option value>Doctor-1</option>
+            <option value>Doctor-2</option>
+            <option value>Doctor-3</option>
+           </select>
+    </div>
+    <div class="Appointment-message">
+        <textarea name=" " placeholder="Message" ></textarea>
+        <br>
+        <button>Make an Appointment</button>
+    </div>
+</div>
+<br>
+<br>
+<br>
+<h1 class="doc-1"><u>Doctors</u></h1>
+<br>
+<div class="Doctors aos init" data-aos="fade-up" id="Doctors">
+    <div class="doc-box" id="doc-box-1">
+        <img src="https://medico-mafia.netlify.app/assets/imges/doctors-1.jpg" height="300px" width="400px">
+        <div id="icon1">
+            <i class="fa-brands fa-square-instagram" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-twitter" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-linkedin" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-facebook" style="color: rgb(99, 230, 190);"></i>
+        </div>
+        <h2>Dr.S.Edward</h2>
+        <p>Cardiologist with over15 years of experience in heart health ad preventive care</p>
+    </div>
+    <div class="doc-box" id="doc-box-2">
+        <img src="https://medico-mafia.netlify.app/assets/imges/doctors-2.jpg" height="300px" width="400px">
+        <div id="icon2">
+            <i class="fa-brands fa-square-instagram" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-twitter" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-linkedin" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-facebook" style="color: rgb(99, 230, 190);"></i>
+        </div>
+        <h2>Dr.M.Scarlett Johansson</h2>
+        <p>Leading Pediatritian known for her gentle approach and excellent care for children</p>
+    </div>
+    <div class="doc-box" id="doc-box-3">
+        <img src="	https://medico-mafia.netlify.app/assets/imges/doctors-3.jpg" height="300px" width="400px">
+        <div id="icon3">
+            <i class="fa-brands fa-square-instagram" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-twitter" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-linkedin" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-facebook" style="color: rgb(99, 230, 190);"></i>
+        </div>
+        <h2>Dr.K.Benz Mathew</h2>
+        <p>Expert in Orthopedics, specializing in joint replacement and sports injury recovery </p>
+    </div>
+    <div class="doc-box" id="doc-box-4">
+        <img src="https://medico-mafia.netlify.app/assets/imges/doctors-4.jpg" height="300px" width="400px">
+        <div id="icon4">
+            <i class="fa-brands fa-square-instagram" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-twitter" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-linkedin" style="color: rgb(99, 230, 190);"></i>
+             <i class="fa-brands fa-square-facebook" style="color: rgb(99, 230, 190);"></i>
+        </div>
+        <h2>Dr.S.Wanda Maximoff</h2>
+        <p>Renowned Gynecologist committed to women's health and wellness at every stage of life</p>
+    </div>
+</div>
+<br>
+<br>
+<br>
+<br>
+<div class="contact" id="Contact">
+    <h1><u>Contact</u></h1>
+    <br>
+    <br>
+    <p>We'd love to hear from you! reach out to us for inquiries, feedback, or to schedule an appointment. Our team is here to help you with all your needs</p>
+    <br>
+    <br>
+    <iframe data-aos="data-aos="fade-up"
+     data-aos-duration="3000" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5770.169639026889!2d-79.395292!3d43.688!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b332c20b054f7%3A0x4b181cda0b9221bd!2sMedicio%20Health%20Clinic!5e0!3m2!1sen!2sin!4v1748617971975!5m2!1sen!2sin" width="400px" height="400px" style="border:0;" class="aos-init"></iframe>
+<div class="contact-element">
+    <div id="locations" data-aos="fade-left" class="aos-init">
+        <br>
+        <br>
+        <div id="contact-box-1">
+            <br>
+            <br>
+            <i class="fa-solid fa-map-location-dot fa-2x" style="color: rgb(116, 192, 252);"></i>
+            <br>
+            <br>
+            <h2>Location</h2>
+            <p>123 Health Street, Medico City, New York</p>
+        </div>
+        <br>
+        <br>
+        <div id="contact">
+            <div id="contact-box-2">
+                <br><br>
+                <i class="fa-solid fa-phone-volume fa-2x" style="color: rgb(116, 192, 252);"></i>
+                <br>
+                <br>
+                <h2>Call Us</h2>
+                <p>+1 234 567 890</p>
+            </div>
+            <div id="contact-box-3">
+
+                <i class="fa-solid fa-envelope fa-2x" style="color: rgb(116, 192, 252);"></i>
+                <br>
+                <h2>Email Us</h2>
+                <p>Contact@medicare.com</p>
+            </div>
+        </div>
+    </div>
+    <div id="message-box" data-aos="fade-up" class="aos-init aos-animate">
+        <input type="text" placeholder="Name">
+        <input type="text" placeholder="Email">
+        <input type="text" placeholder="Subject">
+        <textarea name id placeholder="Message"></textarea>
+        <button>Send Message</button>
+    </div>
+</div>
+</div>
+<br>
+<br>
+<br>
+<footer>
+    <div class="footer-grid aos-init aos-animate" data-aos="fade-up-right">
+        <div class="part-1">
+            <h1>Medicio</h1>
+            <p>123 Health Street</p>
+            <p>Medico City, New York.</p>
+            <p><b>Phone:</b>+1 234 567 890</p>
+            <p><b>Email:</b>Contact@medicio.com</p>
+            <div class="end icons">
+ <i class="fa-brands fa-square-instagram" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-twitter" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-linkedin" style="color: rgb(99, 230, 190);"></i>
+            <i class="fa-brands fa-square-facebook" style="color: rgb(99, 230, 190);"></i>
+            </div>
+        </div>
+        <div class="part-2">
+            <h2>Useful links</h2>
+            <div class="footer-content">
+                <a href="#">Home</a>
+                 <a href="#About">About</a>
+                  <a href="#Services">Services</a>
+                  <a href="#Doctors">Doctors</a>
+                   <a href="#Contact">Contact</a>
+            </div>
+        </div>
+        <div class="part-3">
+            <h2>Our Services</h2>
+            <div class="footer-content">
+                <p>General Consultation</p>
+                <p>Pharmacy Services</p>
+                <p>Inpatient Care</p>
+                <p>Diagnostic Lab</p>
+                <p>Emergency Support</p>
+            </div>
+        </div>
+        <div class="part-4">
+            <h2>Working Hours</h2>
+            <div class="footer-content">
+                <p>Mon - Fri : 9:00AM- 9:00PM</p>
+                <p>Sat - Sun : 9:00AM-10:00PM</p>
+                <p>Emergency: 24/7</p>
+                <p>Online Support: 24/7</p>
+            </div>
+        </div>
+        <div class="part-5">
+            <h2>Stay Informed</h2>
+            <div class="footer-content">
+                <p>Get the latest health insights, expert tips, and medicio updates directly from out team</p>
+                <p>Empower your wellness journey with trusted information</p>
+                <p>Your privacy is our priority</p>
+            </div>
+        </div>
+    </div>
+    <hr style="width:100%;">
+    <div class="part-6 aos-init aos-animate" data-aos="fade-up">
+        <p>&copy; Copyright
+        <b>Medicio</b>
+        All Rights Reserved
+        </p>Designed by <a href="https://github.com" target="_blank">Kennisha Reymon</a></p>
+    </div>
+</footer>
+<br>
+<br>
+<br>
+<button id="top-nav">
+    <a href="#">
+<i class="fa-solid fa-angles-up" style="color: rgb(116, 192, 252);"></i>
+</a>
+</button>
+<script>
+    AOS.init({
+        duration:1000,
+        easing: 'ease-in-out',
+        once: true,
+    });
+</script>
+
+
+
+
+<script>
+    // This script waits for the icon to be clicked
+    document.addEventListener("click", function(event) {
+        // Check if the user clicked the icon
+        if (event.target.classList.contains('menu-toggle')) {
+            var menu = document.getElementById("nav-links");
+            menu.classList.toggle("active");
+            console.log("Menu toggled!"); // If you see this in F12 console, JS is working
+        }
+    });
+</script>
+
+
+
+    </body>2"
+</html>
